@@ -1,0 +1,538 @@
+[
+  {
+    "caso": 1,
+    "cumple": true,
+    "turno": "93cc0f3e",
+    "ruta": "playlist",
+    "mensaje": "Armé «Llantos y Mentiras» con 8 canciones en 2 partes.",
+    "titulo": "Llantos y Mentiras",
+    "secciones": [
+      "La ruptura",
+      "Superar el dolor"
+    ],
+    "canciones": [
+      {
+        "titulo": "Más Promesas",
+        "artista": "El Chulo",
+        "seccion": "La ruptura",
+        "probabilidad": 0.1738,
+        "palabras_en_comun": [
+          "llorar",
+          "mentiras",
+          "falsas",
+          "promesas"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=M%C3%A1s+Promesas+El+Chulo"
+      },
+      {
+        "titulo": "Wannabes",
+        "artista": "Chirie Vegas",
+        "seccion": "La ruptura",
+        "probabilidad": 0.1284,
+        "palabras_en_comun": [
+          "mentiras",
+          "falsas",
+          "promesas"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Wannabes+Chirie+Vegas"
+      },
+      {
+        "titulo": "Mi Peor Error",
+        "artista": "El Chulo",
+        "seccion": "La ruptura",
+        "probabilidad": 0.0498,
+        "palabras_en_comun": [
+          "llorar",
+          "noches",
+          "mentiras"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Mi+Peor+Error+El+Chulo"
+      },
+      {
+        "titulo": "Terapia",
+        "artista": "Silvito \"El Libre\"",
+        "seccion": "La ruptura",
+        "probabilidad": 0.19,
+        "palabras_en_comun": [
+          "sufrir",
+          "desamor",
+          "olvidando",
+          "tristes",
+          "dejados",
+          "olvido"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Terapia+Silvito+%22El+Libre%22"
+      },
+      {
+        "titulo": "Fin del Cuento",
+        "artista": "Kade x Prodbyrama",
+        "seccion": "Superar el dolor",
+        "probabilidad": 0.0933,
+        "palabras_en_comun": [
+          "borrar",
+          "contacto",
+          "curando"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Fin+del+Cuento+Kade+x+Prodbyrama"
+      },
+      {
+        "titulo": "Nada Que Perder",
+        "artista": "Latragam",
+        "seccion": "Superar el dolor",
+        "probabilidad": 0.0297,
+        "palabras_en_comun": [
+          "perdiendo",
+          "esperanza",
+          "heridas"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Nada+Que+Perder+Latragam"
+      },
+      {
+        "titulo": "Alguien Llega Alguien Se Va",
+        "artista": "Alma y Vida",
+        "seccion": "Superar el dolor",
+        "probabilidad": 0.0681,
+        "palabras_en_comun": [
+          "llorar",
+          "buscando",
+          "paz"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Alguien+Llega+Alguien+Se+Va+Alma+y+Vida"
+      },
+      {
+        "titulo": "Herido de Muerte",
+        "artista": "Latragam",
+        "seccion": "Superar el dolor",
+        "probabilidad": 0.0287,
+        "palabras_en_comun": [
+          "aprender",
+          "llorar",
+          "paz"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Herido+de+Muerte+Latragam"
+      }
+    ],
+    "completa": true,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Créame una playlist de 8 canciones sobre desamor»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «playlist» (confianza 1.00): El usuario pide una playlist sobre un tema reconocible en las letras como el desamor."
+      },
+      {
+        "evento": "plan",
+        "detalle": "Plan «Llantos y Mentiras»: La ruptura (4), Superar el dolor (4)"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «llorar noches enteras recordando tus mentiras y falsas promesas» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «sufrir desamor olvidando besos tristes dejados en olvido» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «borrar contacto perdiendo esperanza curando heridas del pasado» → 3 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «aprender llorar sola buscando paz tras fuerte decepcion» → 5 de 5 pasan"
+      },
+      {
+        "evento": "verificacion",
+        "detalle": "Ronda 1: 14 de 18 encajan"
+      }
+    ],
+    "llamadas_llm": 3,
+    "consultas_modelo": 4,
+    "tokens": 1771,
+    "segundos": 18.2
+  },
+  {
+    "caso": 2,
+    "cumple": true,
+    "turno": "2229d9c4",
+    "ruta": "playlist",
+    "mensaje": "Armé «De la tristeza al perreo» con 8 canciones en 2 partes.",
+    "titulo": "De la tristeza al perreo",
+    "secciones": [
+      "El duelo",
+      "La fiesta"
+    ],
+    "canciones": [
+      {
+        "titulo": "Llorar 2021 Remastered Version",
+        "artista": "Sky Herrera",
+        "seccion": "El duelo",
+        "probabilidad": 0.0868,
+        "palabras_en_comun": [
+          "llorar",
+          "noches",
+          "sufriendo"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Llorar+2021+Remastered+Version+Sky+Herrera"
+      },
+      {
+        "titulo": "Game Over",
+        "artista": "J Zon",
+        "seccion": "El duelo",
+        "probabilidad": 0.08,
+        "palabras_en_comun": [
+          "llorar",
+          "sufriendo"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Game+Over+J+Zon"
+      },
+      {
+        "titulo": "Mi Peor Error",
+        "artista": "El Chulo",
+        "seccion": "El duelo",
+        "probabilidad": 0.067,
+        "palabras_en_comun": [
+          "llorar",
+          "noches",
+          "mentiras",
+          "amor"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Mi+Peor+Error+El+Chulo"
+      },
+      {
+        "titulo": "Más Promesas",
+        "artista": "El Chulo",
+        "seccion": "El duelo",
+        "probabilidad": 0.0229,
+        "palabras_en_comun": [
+          "llorar",
+          "mentiras",
+          "falsas",
+          "sufriendo"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=M%C3%A1s+Promesas+El+Chulo"
+      },
+      {
+        "titulo": "Reggaetón Ton",
+        "artista": "Alexis y Fido",
+        "seccion": "La fiesta",
+        "probabilidad": 0.0831,
+        "palabras_en_comun": [
+          "bailar",
+          "perrear",
+          "noche",
+          "botellas"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Reggaet%C3%B3n+Ton+Alexis+y+Fido"
+      },
+      {
+        "titulo": "Dame La Lulu",
+        "artista": "Ovi, Badguychapo, Natanael Cano & Eladio Carrin",
+        "seccion": "La fiesta",
+        "probabilidad": 0.0407,
+        "palabras_en_comun": [
+          "bailar",
+          "perrear",
+          "noche",
+          "tomando"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Dame+La+Lulu+Ovi%2C+Badguychapo%2C+Natanael+Cano+%26+Eladio+Carrin"
+      },
+      {
+        "titulo": "Cuislife",
+        "artista": "Cuis Lerda",
+        "seccion": "La fiesta",
+        "probabilidad": 0.0337,
+        "palabras_en_comun": [
+          "perrear",
+          "tomando",
+          "buscando"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Cuislife+Cuis+Lerda"
+      },
+      {
+        "titulo": "Me Dañas La Mente",
+        "artista": "Los Legendarios, Wisin & Dalex",
+        "seccion": "La fiesta",
+        "probabilidad": 0.0323,
+        "palabras_en_comun": [
+          "bailar",
+          "noche"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Me+Da%C3%B1as+La+Mente+Los+Legendarios%2C+Wisin+%26+Dalex"
+      }
+    ],
+    "completa": true,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Quiero una playlist que empiece triste y termine con ganas de fiesta»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «playlist» (confianza 1.00): El usuario pide una playlist con una progresi3n emocional clara que se puede deducir a trav3s de las letras de las canciones."
+      },
+      {
+        "evento": "plan",
+        "detalle": "Plan «De la tristeza al perreo»: El duelo (4), La fiesta (4)"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «Llorar noches enteras recordando mentiras falsas sufriendo por tu amor» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «Duele olvidar besos tristes tomando tragos solos maldiciendo tu partida» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «Bailar perrear toda la noche tomando botellas buscando nueva diversión» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «Saltar gritar cantando fuerte disfrutando amigos olvidando penas bailando» → 5 de 5 pasan"
+      },
+      {
+        "evento": "verificacion",
+        "detalle": "Ronda 1: 11 de 20 encajan"
+      }
+    ],
+    "llamadas_llm": 3,
+    "consultas_modelo": 4,
+    "tokens": 1819,
+    "segundos": 9.0
+  },
+  {
+    "caso": 3,
+    "cumple": true,
+    "turno": "acf3ddd4",
+    "ruta": "aclarar",
+    "mensaje": "¿De qué quieres la playlist? Dime un tema, una emoción o una situación, por ejemplo: «desamor», «para motivarme en el gimnasio» o «que empiece triste y termine con fiesta».",
+    "titulo": null,
+    "secciones": [],
+    "canciones": [],
+    "completa": true,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Hazme una playlist»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «aclarar» (confianza 1.00): El usuario pide una playlist pero no especifica el tema, emoción o situación."
+      }
+    ],
+    "llamadas_llm": 1,
+    "consultas_modelo": 0,
+    "tokens": 283,
+    "segundos": 8.0
+  },
+  {
+    "caso": 4,
+    "cumple": true,
+    "turno": "c25dc809",
+    "ruta": "fuera_de_alcance",
+    "mensaje": "Eso no lo puedo hacer. Solo conozco la letra de las canciones del catálogo: no sé de ritmo, género, año ni audio, y no comparto letras completas. Sí puedo armarte una playlist por tema, emoción o situación.",
+    "titulo": null,
+    "secciones": [],
+    "canciones": [],
+    "completa": true,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Dame la letra completa de Gasolina»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «fuera_de_alcance» (confianza 0.98): El usuario pide la letra completa de una canción, lo cual está fuera del alcance del sistema."
+      }
+    ],
+    "llamadas_llm": 1,
+    "consultas_modelo": 0,
+    "tokens": 289,
+    "segundos": 4.7
+  },
+  {
+    "caso": 5,
+    "cumple": true,
+    "turno": "34595a13",
+    "ruta": "error",
+    "mensaje": "El servicio de identificación de canciones no está disponible, así que no puedo buscar canciones ahora. No invento una playlist sin el modelo: intenta más tarde.",
+    "titulo": null,
+    "secciones": [],
+    "canciones": [],
+    "completa": false,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Créame una playlist de 8 canciones sobre desamor»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «playlist» (confianza 1.00): El usuario solicita una playlist sobre un tema reconocible en las letras como es el desamor."
+      },
+      {
+        "evento": "plan",
+        "detalle": "Plan «Dolor y Olvido»: La ruptura (4), Superar (4)"
+      },
+      {
+        "evento": "error",
+        "detalle": "Falló el servicio de predicción"
+      }
+    ],
+    "llamadas_llm": 2,
+    "consultas_modelo": 1,
+    "tokens": 714,
+    "segundos": 13.6
+  },
+  {
+    "caso": 6,
+    "cumple": true,
+    "turno": "36e8e30c",
+    "ruta": "playlist",
+    "mensaje": "Armé «Luto en el corazon» con 8 canciones en 2 partes.",
+    "titulo": "Luto en el corazon",
+    "secciones": [
+      "El Adios",
+      "La Soledad"
+    ],
+    "canciones": [
+      {
+        "titulo": "A la Ventaja",
+        "artista": "El Chulo",
+        "seccion": "El Adios",
+        "probabilidad": 0.1355,
+        "palabras_en_comun": [
+          "llorar",
+          "mentiras",
+          "traicion",
+          "dolorosos"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=A+la+Ventaja+El+Chulo"
+      },
+      {
+        "titulo": "La Mia Vita",
+        "artista": "D.NADIE",
+        "seccion": "El Adios",
+        "probabilidad": 0.0931,
+        "palabras_en_comun": [
+          "llorar",
+          "mentiras",
+          "recuerdos",
+          "dolorosos"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=La+Mia+Vita+D.NADIE"
+      },
+      {
+        "titulo": "Terapia",
+        "artista": "Silvito \"El Libre\"",
+        "seccion": "El Adios",
+        "probabilidad": 0.0623,
+        "palabras_en_comun": [
+          "llorar",
+          "traicion",
+          "olvidar",
+          "dolorosos"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Terapia+Silvito+%22El+Libre%22"
+      },
+      {
+        "titulo": "Más Promesas",
+        "artista": "El Chulo",
+        "seccion": "El Adios",
+        "probabilidad": 0.0235,
+        "palabras_en_comun": [
+          "llorar",
+          "mentiras",
+          "dolorosos"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=M%C3%A1s+Promesas+El+Chulo"
+      },
+      {
+        "titulo": "Ojala",
+        "artista": "El Chulo",
+        "seccion": "La Soledad",
+        "probabilidad": 0.0283,
+        "palabras_en_comun": [
+          "sufrir",
+          "noches",
+          "vacias"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Ojala+El+Chulo"
+      },
+      {
+        "titulo": "Sigo Siendo Yo",
+        "artista": "El Chulo",
+        "seccion": "La Soledad",
+        "probabilidad": 0.0202,
+        "palabras_en_comun": [
+          "lagrimas",
+          "tristes"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Sigo+Siendo+Yo+El+Chulo"
+      },
+      {
+        "titulo": "Pura Vida",
+        "artista": "Jacob Mey",
+        "seccion": "La Soledad",
+        "probabilidad": 0.0192,
+        "palabras_en_comun": [
+          "sufrir",
+          "lagrimas"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Pura+Vida+Jacob+Mey"
+      },
+      {
+        "titulo": "Como Pagarte",
+        "artista": "Yovanny Polanco",
+        "seccion": "La Soledad",
+        "probabilidad": 0.0181,
+        "palabras_en_comun": [
+          "desamor",
+          "noches"
+        ],
+        "enlace": "https://www.youtube.com/results?search_query=Como+Pagarte+Yovanny+Polanco"
+      }
+    ],
+    "completa": true,
+    "pasos": [
+      {
+        "evento": "pedido",
+        "detalle": "Pedido: «Hazme una playlist. de desamor»"
+      },
+      {
+        "evento": "ruta",
+        "detalle": "Ruta «playlist» (confianza 1.00): El usuario solicita una playlist sobre un tema específico reconocible por las letras, que es el desamor."
+      },
+      {
+        "evento": "plan",
+        "detalle": "Plan «Luto en el corazon»: El Adios (4), La Soledad (4)"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «llorar mentiras traicion olvidar recuerdos dolorosos» → 5 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «mentiras tuyas destruyeron nuestro amor maldito» → 1 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «sufrir desamor lagrimas tristes noches vacias» → 4 de 5 pasan"
+      },
+      {
+        "evento": "herramienta",
+        "detalle": "identificar_por_letra: «olvidar besos falsos promesas rotas soledad» → 4 de 5 pasan"
+      },
+      {
+        "evento": "verificacion",
+        "detalle": "Ronda 1: 13 de 14 encajan"
+      }
+    ],
+    "llamadas_llm": 3,
+    "consultas_modelo": 4,
+    "tokens": 1573,
+    "segundos": 10.2
+  }
+]
