@@ -25,20 +25,22 @@ function Playlist({ respuesta }) {
         {respuesta.secciones.length > 1 && <h3 className="subtitulo-chico">{seccion}</h3>}
         <ol className="playlist">
           {canciones.map((c) => (
-            <li key={`${c.titulo} ${c.artista}`} className="playlist-cancion">
-              <div>
-                <b>{c.titulo}</b> · <span className="suave">{c.artista}</span>
-                <div className="playlist-palabras">
-                  {c.palabras_en_comun.map((p) => (
-                    <span key={p} className="pill pill-neutra">
-                      {p}
-                    </span>
-                  ))}
+            <li key={`${c.titulo} ${c.artista}`}>
+              <div className="playlist-cancion">
+                <div>
+                  <b>{c.titulo}</b> · <span className="suave">{c.artista}</span>
+                  <div className="playlist-palabras">
+                    {c.palabras_en_comun.map((p) => (
+                      <span key={p} className="pill pill-neutra">
+                        {p}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+                <a href={c.enlace} target="_blank" rel="noreferrer" className="enlace">
+                  Escuchar ↗
+                </a>
               </div>
-              <a href={c.enlace} target="_blank" rel="noreferrer" className="enlace">
-                Escuchar ↗
-              </a>
             </li>
           ))}
         </ol>
