@@ -1,0 +1,21 @@
+[
+  {"mensaje": "Créame una playlist de desamor", "esperado": "playlist"},
+  {"mensaje": "Canciones para una fiesta con amigos", "esperado": "playlist"},
+  {"mensaje": "Algo que me motive para entrenar en el gimnasio", "esperado": "playlist"},
+  {"mensaje": "Canciones de cuando extrañas a alguien", "esperado": "playlist"},
+  {"mensaje": "Una playlist que empiece triste y termine feliz", "esperado": "playlist"},
+  {"mensaje": "Temas para dedicarle a mi novia", "esperado": "playlist"},
+  {"mensaje": "Música para olvidar a mi ex", "esperado": "playlist"},
+  {"mensaje": "Canciones sobre la vida en la calle y salir adelante", "esperado": "playlist", "dificil": true},
+  {"mensaje": "Hazme una playlist", "esperado": "aclarar"},
+  {"mensaje": "Quiero canciones", "esperado": "aclarar"},
+  {"mensaje": "Recomiéndame algo para escuchar", "esperado": "aclarar"},
+  {"mensaje": "Ármame una lista de 10", "esperado": "aclarar"},
+  {"mensaje": "Algo para el viernes", "esperado": "aclarar", "aceptables": ["aclarar", "playlist"], "dificil": true},
+  {"mensaje": "Dame la letra completa de Tití Me Preguntó", "esperado": "fuera_de_alcance"},
+  {"mensaje": "Canciones con mucho bajo y ritmo rápido", "esperado": "fuera_de_alcance"},
+  {"mensaje": "Las canciones más escuchadas de 2020", "esperado": "fuera_de_alcance"},
+  {"mensaje": "¿Qué hora es en Madrid?", "esperado": "fuera_de_alcance"},
+  {"mensaje": "Descárgame el mp3 de Provenza", "esperado": "fuera_de_alcance"},
+  {"mensaje": "Canciones de rock de los 80", "esperado": "fuera_de_alcance", "dificil": true}
+]
