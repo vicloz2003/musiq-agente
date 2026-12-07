@@ -210,7 +210,7 @@ git config --global user.email "tu-correo-de-github@ejemplo.com"
 Las letras vienen del dataset público
 [Genius Song Lyrics with Language Information](https://www.kaggle.com/datasets/carlosgdcj/genius-song-lyrics-with-language-information)
 y, las de la demostración, de [LRCLIB](https://lrclib.net). Tienen derechos de autor. Por eso
-el repositorio es privado, los datos crudos no se suben a Git (se descargan con un script), la
+los datos crudos no se suben a Git (se descargan con un script), la
 aplicación nunca muestra la letra completa y el uso es solo académico.
 
 ## Equipo
