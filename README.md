@@ -8,6 +8,12 @@ clasificación de texto supervisada multiclase: cada canción del catálogo es u
 El fragmento pasa por un pipeline de NLP (limpieza, normalización, stop words,
 stemming o lematización, n-gramas y TF-IDF) y lo clasifica un modelo KNN o Naive Bayes.
 
+## Asistente de playlists con IA
+
+Agente que arma playlists por tema usando el modelo de identificación como herramienta, con los
+patrones Router y especialistas y Plan-and-Execute. Diseño, pruebas, resultados y cómo
+ejecutarlo: [docs/agente.md](docs/agente.md). Página: `/asistente`; API: `POST /api/agente`.
+
 ## Arquitectura
 
 ```
