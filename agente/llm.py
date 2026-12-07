@@ -33,9 +33,10 @@ class ClienteGemini:
         self,
         api_key: str,
         modelos: list[str],
-        timeout_s: float = 40.0,
+        timeout_s: float = 25.0,
         reintentos_por_modelo: int = 2,
         pausa_s: float = 2.0,
+        razonamiento: str | None = "low",
     ):
         from google import genai
         from google.genai import types
@@ -47,32 +48,48 @@ class ClienteGemini:
         self.modelos = modelos
         self.reintentos = reintentos_por_modelo
         self.pausa_s = pausa_s
+        # Razonamiento bajo: con el de por defecto una respuesta tardaba ~30 s en vez de ~3 s.
+        self.razonamiento = razonamiento
         self.llamadas = 0
         self.tokens = 0
         self.ultimo_modelo: str | None = None
-        self.fallos: list[str] = []
+        self.fallos_ultima: list[str] = []  # fallos de la última llamada, para la auditoría
 
-    def estructurado(self, etapa: str, sistema: str, prompt: str, esquema: type[T]) -> T:
-        config = self._types.GenerateContentConfig(
+    def _config(self, sistema: str, esquema, con_razonamiento: bool):
+        extra = {}
+        if con_razonamiento and self.razonamiento:
+            extra["thinking_config"] = self._types.ThinkingConfig(thinking_level=self.razonamiento)
+        return self._types.GenerateContentConfig(
             system_instruction=sistema,
             temperature=0.2,
             response_mime_type="application/json",
             response_schema=esquema,
+            **extra,
         )
+
+    def estructurado(self, etapa: str, sistema: str, prompt: str, esquema: type[T]) -> T:
+        self.fallos_ultima = []
         for modelo in self.modelos:
-            for intento in range(self.reintentos):
+            con_razonamiento = True
+            intento = 0
+            while intento < self.reintentos:
                 self.llamadas += 1
+                config = self._config(sistema, esquema, con_razonamiento)
                 try:
                     respuesta = self._cliente.models.generate_content(
                         model=modelo, contents=prompt, config=config
                     )
                 except Exception as error:  # noqa: BLE001 - se clasifica abajo
                     codigo = getattr(error, "code", None)
-                    self.fallos.append(f"{etapa}: {modelo} {codigo or type(error).__name__}")
-                    if codigo is not None and codigo not in REINTENTABLES:
-                        break  # 400/404: este modelo no sirve, se pasa al siguiente
-                    if intento + 1 < self.reintentos:
-                        time.sleep(self.pausa_s * (intento + 1))
+                    self.fallos_ultima.append(f"{modelo} {codigo or type(error).__name__}")
+                    if codigo == 400 and con_razonamiento and self.razonamiento:
+                        con_razonamiento = False  # el modelo no acepta ese razonamiento
+                        continue
+                    if codigo == 429 or (codigo is not None and codigo not in REINTENTABLES):
+                        break  # sin cuota o modelo inexistente: se pasa al siguiente
+                    intento += 1
+                    if intento < self.reintentos:
+                        time.sleep(self.pausa_s * intento)
                     continue
                 uso = getattr(respuesta, "usage_metadata", None)
                 self.tokens += getattr(uso, "total_token_count", 0) or 0
@@ -101,7 +118,7 @@ class ClienteGuion:
         self.llamadas = 0
         self.tokens = 0
         self.ultimo_modelo = "guion"
-        self.fallos: list[str] = []
+        self.fallos_ultima: list[str] = []
         self.etapas: list[str] = []
         self.prompts: list[str] = []
 

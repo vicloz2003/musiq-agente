@@ -105,7 +105,7 @@ class AgenteMusiq:
                     "llm",
                     etapa=etapa,
                     modelo=getattr(self.llm, "ultimo_modelo", None),
-                    fallos=list(getattr(self.llm, "fallos", []))[-3:],
+                    fallos=list(getattr(self.llm, "fallos_ultima", [])),
                 )
 
         herramienta = HerramientaIdentificar(self.servicio, self._indice_letras())
