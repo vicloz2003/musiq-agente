@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 790" width="1400" height="790" font-family="'Segoe UI', 'Source Sans 3', system-ui, sans-serif">
+  <defs>
+    <marker id="gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#159a6b"/></marker>
+    <marker id="morado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c4dcc"/></marker>
+    <marker id="rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d14343"/></marker>
+    <style>
+      .t { font-family: Consolas, 'JetBrains Mono', monospace; }
+      .nom { font-family: Consolas, 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; fill: #111827; }
+      .det { font-family: Consolas, 'JetBrains Mono', monospace; font-size: 12px; fill: #4b5563; }
+      .acc { font-family: Consolas, 'JetBrains Mono', monospace; font-size: 11.5px; fill: #159a6b; }
+      .acc-h { font-family: Consolas, 'JetBrains Mono', monospace; font-size: 11.5px; fill: #b7791f; }
+      .etq { font-family: Consolas, 'JetBrains Mono', monospace; font-size: 11.5px; fill: #374151; }
+      .llm { fill: #e3f6ee; stroke: #2fae7f; stroke-width: 1.6; }
+      .art { fill: #e2f5fb; stroke: #39b3d1; stroke-width: 1.6; }
+      .per { fill: #eceef2; stroke: #8a909c; stroke-width: 1.6; }
+      .cod { fill: #fff4dc; stroke: #d39b2a; stroke-width: 1.6; }
+      .linea { fill: none; stroke: #6b7280; stroke-width: 1.6; }
+      .linea-v { fill: none; stroke: #159a6b; stroke-width: 2.4; }
+      .pastilla { fill: #ffffff; stroke: #c7cbd3; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="790" fill="#f6f7f9"/>
+
+  <!-- Encabezado -->
+  <text x="48" y="62" font-size="22" font-weight="700" fill="#159a6b">07 + 05</text>
+  <text x="140" y="62" font-size="22" font-weight="700" fill="#374151">Router y especialistas + Plan-and-Execute</text>
+  <text x="598" y="62" font-size="22" fill="#9ca3af">· Cómo funciona</text>
+  <text x="48" y="112" font-size="33" font-weight="800" fill="#111827">Una llamada barata decide la ruta; el especialista planifica,</text>
+  <text x="48" y="152" font-size="33" font-weight="800" fill="#111827">busca con el modelo de Musiq y verifica antes de responder</text>
+
+  <!-- Leyenda -->
+  <g font-size="15" fill="#374151">
+    <rect x="808" y="44" width="22" height="16" rx="4" class="art"/><text x="838" y="58">Artefacto / salida</text>
+    <rect x="990" y="44" width="22" height="16" rx="4" class="llm"/><text x="1020" y="58">Modelo (LLM)</text>
+    <rect x="1140" y="44" width="22" height="16" rx="4" class="per"/><text x="1170" y="58">Persona / entrada</text>
+    <rect x="990" y="72" width="22" height="16" rx="4" class="cod"/><text x="1020" y="86">Código / herramienta</text>
+  </g>
+
+  <!-- Fases -->
+  <g class="t" font-size="11.5" fill="#4b5563">
+    <line x1="70" y1="196" x2="220" y2="196" stroke="#c7cbd3"/><rect x="226" y="186" width="90" height="20" rx="10" class="pastilla"/><text x="271" y="200" text-anchor="middle">Clasificar</text><line x1="322" y1="196" x2="540" y2="196" stroke="#c7cbd3"/>
+    <line x1="580" y1="196" x2="640" y2="196" stroke="#159a6b"/><text x="870" y="200" text-anchor="middle" fill="#159a6b">Especialistas: cada uno con su prompt, herramientas y modelo</text><line x1="1100" y1="196" x2="1160" y2="196" stroke="#159a6b"/>
+    <line x1="1190" y1="196" x2="1215" y2="196" stroke="#c7cbd3"/><rect x="1221" y="186" width="90" height="20" rx="10" class="pastilla"/><text x="1266" y="200" text-anchor="middle">Responder</text><line x1="1317" y1="196" x2="1345" y2="196" stroke="#c7cbd3"/>
+  </g>
+
+  <!-- Panel -->
+  <rect x="40" y="218" width="1320" height="520" rx="14" fill="#fdfdfe" stroke="#d7dbe2"/>
+  <text x="62" y="246" class="etq">Musiq / Asistente de playlists por letra</text>
+
+  <!-- Entrada y clasificación -->
+  <rect x="62" y="432" width="140" height="66" rx="8" class="per"/>
+  <text x="132" y="460" text-anchor="middle" class="nom">Mensaje del</text>
+  <text x="132" y="478" text-anchor="middle" class="nom">usuario</text>
+
+  <rect x="228" y="432" width="128" height="66" rx="8" class="cod"/>
+  <text x="292" y="458" text-anchor="middle" class="nom">Validación</text>
+  <text x="292" y="476" text-anchor="middle" class="det">1–300 caracteres</text>
+  <text x="292" y="491" text-anchor="middle" class="acc-h">si no: 422</text>
+
+  <rect x="382" y="420" width="146" height="90" rx="8" class="llm"/>
+  <text x="455" y="450" text-anchor="middle" class="nom">Enrutador</text>
+  <text x="455" y="470" text-anchor="middle" class="det">Gemini · rápido</text>
+  <text x="455" y="492" text-anchor="middle" class="acc">ruta + confianza</text>
+
+  <path d="M202,465 H226" class="linea" marker-end="url(#gris)"/>
+  <path d="M356,465 H380" class="linea" marker-end="url(#gris)"/>
+
+  <!-- Especialista Playlist (Plan-and-Execute) -->
+  <rect x="586" y="262" width="566" height="250" rx="12" fill="#f3fbf7" stroke="#2fae7f" stroke-dasharray="6 4"/>
+  <text x="602" y="284" class="etq" fill="#159a6b" font-weight="700">Especialista Playlist · Plan-and-Execute</text>
+
+  <rect x="604" y="300" width="118" height="78" rx="8" class="llm"/>
+  <text x="663" y="326" text-anchor="middle" class="nom">Planificar</text>
+  <text x="663" y="345" text-anchor="middle" class="det">1–3 secciones</text>
+  <text x="663" y="363" text-anchor="middle" class="acc">consultas</text>
+
+  <rect x="742" y="300" width="118" height="78" rx="8" class="cod"/>
+  <text x="801" y="326" text-anchor="middle" class="nom">Validar plan</text>
+  <text x="801" y="345" text-anchor="middle" class="det">total y forma</text>
+  <text x="801" y="363" text-anchor="middle" class="acc-h">reglas en código</text>
+
+  <rect x="880" y="300" width="118" height="78" rx="8" class="cod"/>
+  <text x="939" y="326" text-anchor="middle" class="nom">Ejecutar</text>
+  <text x="939" y="345" text-anchor="middle" class="det">sección por</text>
+  <text x="939" y="361" text-anchor="middle" class="det">sección</text>
+
+  <rect x="1018" y="300" width="118" height="78" rx="8" class="llm"/>
+  <text x="1077" y="326" text-anchor="middle" class="nom">Verificar</text>
+  <text x="1077" y="345" text-anchor="middle" class="det">¿encaja en</text>
+  <text x="1077" y="361" text-anchor="middle" class="det">la sección?</text>
+
+  <rect x="880" y="418" width="118" height="78" rx="8" class="cod"/>
+  <text x="939" y="440" text-anchor="middle" class="nom">Modelo de</text>
+  <text x="939" y="457" text-anchor="middle" class="nom">Musiq</text>
+  <text x="939" y="474" text-anchor="middle" class="det">TF-IDF + NB</text>
+  <text x="939" y="489" text-anchor="middle" class="acc-h">5 candidatas</text>
+
+  <rect x="1018" y="418" width="118" height="78" rx="8" class="llm"/>
+  <text x="1077" y="444" text-anchor="middle" class="nom">Replanificar</text>
+  <text x="1077" y="463" text-anchor="middle" class="det">secciones cortas</text>
+  <text x="1077" y="481" text-anchor="middle" class="acc">máx. 1 ronda</text>
+
+  <path d="M722,339 H740" class="linea" marker-end="url(#gris)"/>
+  <path d="M860,339 H878" class="linea" marker-end="url(#gris)"/>
+  <path d="M998,326 H1016" class="linea" marker-end="url(#gris)"/>
+  <!-- herramienta -->
+  <path d="M925,378 V416" class="linea" marker-end="url(#gris)"/>
+  <path d="M953,416 V380" class="linea" marker-end="url(#gris)"/>
+  <text x="868" y="401" text-anchor="end" class="etq">identificar_por_letra</text>
+  <!-- bucle de replanificación -->
+  <path d="M1077,378 V416" class="linea" marker-end="url(#gris)"/>
+  <text x="1086" y="402" class="etq">faltan</text>
+  <path d="M1018,470 H1008 V356 H1000" class="linea" stroke-dasharray="5 3" marker-end="url(#gris)"/>
+
+  <!-- Otras rutas -->
+  <rect x="640" y="548" width="250" height="62" rx="8" class="cod"/>
+  <text x="765" y="574" text-anchor="middle" class="nom">Fuera de alcance</text>
+  <text x="765" y="594" text-anchor="middle" class="det">explica qué no puede hacer</text>
+
+  <rect x="640" y="640" width="250" height="62" rx="8" class="cod"/>
+  <text x="765" y="666" text-anchor="middle" class="nom">Aclarar</text>
+  <text x="765" y="686" text-anchor="middle" class="det">pide el tema que falta</text>
+
+  <!-- Ramas del enrutador -->
+  <path d="M528,440 H556 V339 H602" class="linea-v" marker-end="url(#verde)"/>
+  <rect x="520" y="372" width="72" height="20" rx="10" class="pastilla"/><text x="556" y="386" text-anchor="middle" class="etq" fill="#159a6b">playlist</text>
+  <path d="M528,488 H566 V579 H638" class="linea" marker-end="url(#gris)"/>
+  <rect x="482" y="546" width="126" height="20" rx="10" class="pastilla"/><text x="545" y="560" text-anchor="middle" class="etq">fuera_de_alcance</text>
+  <path d="M455,510 V671 H638" class="linea" style="stroke:#7c4dcc" stroke-dasharray="6 4" marker-end="url(#morado)"/>
+  <rect x="388" y="612" width="192" height="20" rx="10" class="pastilla" stroke="#c4b2ea"/><text x="484" y="626" text-anchor="middle" class="etq" fill="#7c4dcc">aclarar o baja confianza</text>
+
+  <!-- Respuesta -->
+  <rect x="1196" y="420" width="148" height="90" rx="8" class="art"/>
+  <text x="1270" y="450" text-anchor="middle" class="nom">Respuesta al</text>
+  <text x="1270" y="468" text-anchor="middle" class="nom">usuario</text>
+  <text x="1270" y="492" text-anchor="middle" class="det">playlist o mensaje</text>
+
+  <rect x="1196" y="610" width="148" height="70" rx="8" class="art"/>
+  <text x="1270" y="638" text-anchor="middle" class="nom">auditoria.jsonl</text>
+  <text x="1270" y="658" text-anchor="middle" class="det">ruta, herramientas,</text>
+  <text x="1270" y="672" text-anchor="middle" class="det">resultados, errores</text>
+
+  <path d="M1136,339 H1168 V448 H1194" class="linea-v" marker-end="url(#verde)"/>
+  <path d="M890,579 H1176 V476 H1194" class="linea" marker-end="url(#gris)"/>
+  <path d="M890,671 H1184 V496 H1194" class="linea" marker-end="url(#gris)"/>
+  <path d="M939,496 V530 H1160 V462 H1194" class="linea" style="stroke:#d14343" stroke-dasharray="5 3" marker-end="url(#rojo)"/>
+  <rect x="980" y="520" width="172" height="20" rx="10" class="pastilla" stroke="#f0b4b4"/><text x="1066" y="534" text-anchor="middle" class="etq" fill="#d14343">modelo caído: aviso claro</text>
+  <path d="M1270,510 V608" class="linea" stroke-dasharray="2 4" marker-end="url(#gris)"/>
+  <text x="1280" y="566" class="etq">cada paso</text>
+
+  <!-- Topes -->
+  <text x="48" y="768" class="etq" font-size="13">Topes en código por pedido: 8 llamadas al LLM · 12 consultas al modelo de Musiq · 1 replanificación · 3 a 15 canciones · nunca rellena si faltan canciones.</text>
+</svg>

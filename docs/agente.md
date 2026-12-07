@@ -18,6 +18,10 @@ descubre varias a partir de un tema y explica por qué entró cada una.
 
 ## 2. Flujo
 
+![Flujo del agente: Router y especialistas + Plan-and-Execute](diagramas/flujo_agente.svg)
+
+La misma información en texto (Mermaid):
+
 ```mermaid
 flowchart TD
     M[Mensaje del usuario] --> V{Validación en código<br/>vacío o > 300 caracteres}
