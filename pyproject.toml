@@ -20,7 +20,7 @@ where = ["."]
 include = ["src*", "backend*", "agente*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "backend/tests"]
+testpaths = ["tests", "backend/tests", "agente/pruebas"]
 addopts = "-ra"
 
 [tool.ruff]
