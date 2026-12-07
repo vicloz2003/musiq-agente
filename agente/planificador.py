@@ -18,8 +18,9 @@ Divide el pedido en 1 a 3 secciones, en el orden en que deben sonar. Usa una sol
 pedido es un único tema. Para cada sección:
 - nombre: corto y claro (por ejemplo «La ruptura», «Volver a salir»).
 - cantidad: canciones de esa sección. La suma de todas debe ser el total indicado.
-- consultas: 2 frases de 8 a 14 palabras, en español coloquial, con palabras concretas que
-  aparecerían en letras de ese tema. NO copies versos de canciones reales.
+- consultas: 2 frases de 8 a 14 palabras, en español coloquial, cargadas de palabras propias de
+  ese tema (sustantivos y verbos como olvidar, llorar, mentiras, bailar, perrear, entrenar) y con
+  poco relleno (artículos, pronombres, «nada», «después»). NO copies versos de canciones reales.
 Devuelve también un título breve para la playlist."""
 
 SISTEMA_REPLAN = """Una sección de la playlist quedó con pocas canciones: las frases usadas no

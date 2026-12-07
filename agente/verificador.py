@@ -7,10 +7,17 @@ secciones de una ronda. Lo que no encaja se descarta; si una sección queda cort
 from agente.ejecutor import Encontrada
 from agente.esquemas import Juicio
 
-SISTEMA = """Verificas una playlist. Para cada canción tienes la sección donde se quiere poner,
-el título, el artista y las palabras de la letra que coincidieron con la búsqueda.
-Marca encaja=true solo si esas pistas indican de verdad el tema de la sección. Si las palabras son
-genéricas o el título contradice el tema, marca false. Devuelve un veredicto por cada id."""
+SISTEMA = """Eres un curador exigente. Verificas una playlist: para cada canción tienes la sección
+donde se quiere poner, el título, el artista y las palabras de su letra que coincidieron con la
+búsqueda.
+
+Marca encaja=true solo si se cumplen las dos condiciones:
+1. Al menos una de las palabras en común es propia del tema de la sección (por ejemplo, para
+   desamor: olvidar, llorar, adiós, extrañar, mentiras; para fiesta: bailar, disco, perrear).
+   Palabras que sirven para cualquier tema (salir, amigos, fotos, noche, terminar) no bastan.
+2. El título no contradice el tema (una canción titulada «Desnúdate» no es de desamor).
+Ante la duda, marca false: es mejor una playlist más corta que una con canciones que no encajan.
+Devuelve un veredicto por cada id."""
 
 
 class Verificador:
