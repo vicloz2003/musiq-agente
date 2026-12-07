@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Encabezado from './components/Encabezado.jsx'
 import Analizar from './pages/Analizar.jsx'
 import Archivo from './pages/Archivo.jsx'
+import Asistente from './pages/Asistente.jsx'
 import Buscar from './pages/Buscar.jsx'
 import Historial from './pages/Historial.jsx'
 import Ingreso from './pages/Ingreso.jsx'
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/resultado" element={<Resultado />} />
           <Route path="/analizar" element={<Analizar />} />
           <Route path="/archivo" element={<Archivo />} />
+          <Route path="/asistente" element={<Asistente />} />
           <Route path="/historial" element={<Historial />} />
           <Route path="/metricas" element={<Metricas />} />
           <Route path="/ingreso" element={<Ingreso />} />

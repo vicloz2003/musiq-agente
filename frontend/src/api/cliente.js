@@ -68,3 +68,6 @@ export const verMetricas = () => pedir('/api/metrics')
 export const verCatalogo = () => pedir('/api/catalogo')
 
 export const verEstado = () => pedir('/api/health')
+
+export const preguntarAlAsistente = (mensaje, anterior = null) =>
+  pedir('/api/agente', { metodo: 'POST', json: { mensaje, anterior } })

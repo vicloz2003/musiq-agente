@@ -1249,3 +1249,55 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 0.75rem;
 }
+
+/* Asistente de playlists */
+.chat-usuario {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 0.625rem 1rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.playlist-cancion {
+  padding-left: 0.25rem;
+}
+
+.playlist-cancion > div {
+  display: inline-block;
+  width: calc(100% - 6rem);
+}
+
+.playlist-cancion > a {
+  float: right;
+}
+
+.playlist-palabras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.pasos summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pasos ol {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
