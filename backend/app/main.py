@@ -15,9 +15,10 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
+from agente.fabrica import AgenteNoConfiguradoError, crear_agente
 from backend.app.db.conexion import crear_tablas
 from backend.app.prediccion import Predictor
-from backend.app.routers import auth, catalogo, historial, metrics, predict
+from backend.app.routers import agente, auth, catalogo, historial, metrics, predict
 from src.config import cargar_params
 from src.pipeline import MODELO_PATH
 
@@ -42,9 +43,19 @@ def cargar_predictor() -> Predictor | None:
     return Predictor.cargar(ruta, api["umbral_confianza_baja"], api["umbral_parecido"])
 
 
+def cargar_agente(predictor: Predictor | None):
+    # Con el modelo sin cargar el agente arranca igual: avisa que el servicio no está disponible.
+    try:
+        return crear_agente(predictor)
+    except AgenteNoConfiguradoError as error:
+        log.warning("Asistente desactivado: %s", error)
+        return None
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.predictor = cargar_predictor()
+    app.state.agente = cargar_agente(app.state.predictor)
     try:
         crear_tablas()
     except SQLAlchemyError:
@@ -77,6 +88,7 @@ app.include_router(catalogo.router)
 app.include_router(metrics.router)
 app.include_router(auth.router)
 app.include_router(historial.router)
+app.include_router(agente.router)
 
 
 @app.exception_handler(SQLAlchemyError)
