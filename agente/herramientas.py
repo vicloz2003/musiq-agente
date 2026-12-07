@@ -10,6 +10,9 @@ from dataclasses import dataclass
 
 import numpy as np
 from sklearn.preprocessing import normalize
+from spacy.lang.es.stop_words import STOP_WORDS
+
+from src.nlp.normalizacion import quitar_tildes
 
 
 class ServicioError(Exception):
@@ -27,11 +30,14 @@ class Candidata:
 class IndiceLetras:
     """Qué palabras de una consulta aparecen en la letra de cada canción.
 
-    Usa los mismos vectores TF-IDF del modelo: una palabra cuenta si está en la letra y no es de
-    las muy comunes (idf bajo, aparece en más del ~5 % de los fragmentos).
+    Usa los mismos vectores TF-IDF del modelo: una palabra cuenta si está en la letra, no es una
+    palabra vacía del español («tus», «nada», «después») y no es de las muy comunes (idf bajo,
+    aparece en más del ~5 % de los fragmentos). Las vacías no dicen nada del tema y engañaban
+    al verificador.
     """
 
     IDF_MINIMO = 4.0
+    VACIAS = {quitar_tildes(p) for p in STOP_WORDS}
 
     def __init__(self, predictor):
         self.prep = predictor.pipeline.named_steps["prep"]
@@ -52,10 +58,13 @@ class IndiceLetras:
         centroide = self.centroides[fila]
         encontradas = []
         for palabra in dict.fromkeys(consulta.lower().split()):
+            palabra = palabra.strip(".,;:¡!¿?\"'")
+            if len(palabra) < 3 or quitar_tildes(palabra) in self.VACIAS:
+                continue
             termino = self.prep.procesar(palabra).strip()
             j = self.vocabulario.get(termino)
             if j is not None and centroide[j] > 0 and self.idf[j] >= self.IDF_MINIMO:
-                encontradas.append(palabra.strip(".,;:¡!¿?\"'"))
+                encontradas.append(palabra)
         return encontradas
 
 
