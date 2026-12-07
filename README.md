@@ -8,11 +8,17 @@ clasificación de texto supervisada multiclase: cada canción del catálogo es u
 El fragmento pasa por un pipeline de NLP (limpieza, normalización, stop words,
 stemming o lematización, n-gramas y TF-IDF) y lo clasifica un modelo KNN o Naive Bayes.
 
-## Asistente de playlists con IA
+## Asistente de playlists con IA (proyecto final individual)
 
 Agente que arma playlists por tema usando el modelo de identificación como herramienta, con los
-patrones Router y especialistas y Plan-and-Execute. Diseño, pruebas, resultados y cómo
-ejecutarlo: [docs/agente.md](docs/agente.md). Página: `/asistente`; API: `POST /api/agente`.
+patrones Router y especialistas y Plan-and-Execute. Página: `/asistente`; API: `POST /api/agente`.
+
+- **Versión base:** etiqueta `entrega-final` (commit `cb91055`) del repositorio del equipo
+  [Clasificador-Musica-y-letra/identificador-canciones](https://github.com/Clasificador-Musica-y-letra/identificador-canciones).
+  Todo lo posterior es el agente: `git log entrega-final..HEAD`.
+- **Instalación, configuración y ejecución:** [docs/agente.md](docs/agente.md#8-instalación-y-ejecución).
+- **Evidencias:** `salidas/demo_casos.md`, `salidas/evaluacion_enrutador.md` y
+  `salidas/auditoria.jsonl`.
 
 ## Arquitectura
 
