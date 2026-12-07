@@ -17,7 +17,7 @@ requires-python = ">=3.12,<3.13"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*", "backend*"]
+include = ["src*", "backend*", "agente*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "backend/tests"]
