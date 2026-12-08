@@ -9,7 +9,7 @@ import json
 import pytest
 
 from agente.agente import MENSAJE_SIN_LLM, MENSAJE_SIN_MODELO, MensajeInvalidoError, validar_mensaje
-from agente.llm import LLMError
+from agente.llm import ClienteGemini, LLMError
 from agente.planificador import PlanInvalidoError, ValidadorPlan, cantidad_pedida
 
 from .conftest import CATALOGO, ServicioFalso, consultas, juicio, plan, ruta
@@ -109,7 +109,7 @@ def test_confianza_baja_del_enrutador_pide_aclarar(armar):
     r = agente.atender("algo para el viernes")
 
     assert r.ruta == "aclarar" and servicio.consultas == []
-    assert "Confianza baja" in r.pasos[1].detalle
+    assert "Confianza baja" in next(p.detalle for p in r.pasos if p.evento == "ruta")
 
 
 def test_falla_del_llm_da_un_mensaje_claro(armar):
@@ -208,3 +208,23 @@ def test_auditoria_registra_ruta_herramientas_y_respuesta(armar, config):
     assert {"ruta", "plan", "herramienta", "verificacion"} <= set(tipos)
     herramienta = next(e for e in eventos if e["evento"] == "herramienta")
     assert herramienta["herramienta"] == "identificar_por_letra" and herramienta["resultado"]
+
+
+def test_planificar_usa_el_modelo_grande_y_enrutar_el_rapido(armar, config):
+    agente, _, _ = armar(
+        [ruta("playlist"), plan("Desamor", ("Desamor", 3, DESAMOR)), juicio(0, 1, 2, total=4)]
+    )
+    agente.atender("Playlist de 3 canciones de desamor")
+
+    eventos = [json.loads(linea) for linea in config.ruta_auditoria.read_text("utf-8").splitlines()]
+    tipos = {e["etapa"]: e["tipo"] for e in eventos if e["evento"] == "llm"}
+    assert tipos == {"enrutar": "rápido", "planificar": "grande", "verificar": "rápido"}
+
+
+def test_cliente_gemini_elige_la_lista_de_modelos_por_etapa():
+    pytest.importorskip("google.genai")
+    cliente = ClienteGemini("clave-falsa", ["grande"], modelos_rapidos=["rapido"])
+    assert cliente.modelos_para("planificar") == ["grande"]
+    assert cliente.modelos_para("replanificar") == ["grande"]
+    assert cliente.modelos_para("enrutar") == ["rapido"]
+    assert cliente.modelos_para("verificar") == ["rapido"]

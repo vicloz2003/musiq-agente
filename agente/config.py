@@ -11,8 +11,10 @@ from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-# Primero el que responde más estable en la capa gratis; los demás, de respaldo.
+# Modelo grande (planificar y replanificar) y modelo rápido (enrutar y verificar). Cada lista
+# empieza por el preferido; los demás son respaldo si la capa gratis no responde.
 MODELOS_POR_DEFECTO = "gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+MODELOS_RAPIDOS_POR_DEFECTO = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash"
 
 
 def _lista(valor: str) -> list[str]:
@@ -23,6 +25,7 @@ def _lista(valor: str) -> list[str]:
 class ConfigAgente:
     gemini_api_key: str | None = None
     modelos: list[str] = field(default_factory=lambda: _lista(MODELOS_POR_DEFECTO))
+    modelos_rapidos: list[str] = field(default_factory=lambda: _lista(MODELOS_RAPIDOS_POR_DEFECTO))
     timeout_s: float = 25.0
     reintentos_por_modelo: int = 2
 
@@ -48,6 +51,9 @@ class ConfigAgente:
         return cls(
             gemini_api_key=os.getenv("GEMINI_API_KEY") or None,
             modelos=_lista(os.getenv("GEMINI_MODELOS", MODELOS_POR_DEFECTO)),
+            modelos_rapidos=_lista(
+                os.getenv("GEMINI_MODELOS_RAPIDOS", MODELOS_RAPIDOS_POR_DEFECTO)
+            ),
             timeout_s=float(os.getenv("GEMINI_TIMEOUT_S", "25")),
             ruta_auditoria=Path(
                 os.getenv("AGENTE_AUDITORIA", RAIZ / "salidas" / "auditoria.jsonl")

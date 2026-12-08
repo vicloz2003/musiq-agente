@@ -21,7 +21,7 @@ from agente.ejecutor import Ejecutor, Encontrada, TopeAlcanzadoError
 from agente.enrutador import Enrutador
 from agente.esquemas import Cancion, RespuestaAgente
 from agente.herramientas import HerramientaIdentificar, IndiceLetras, ServicioError
-from agente.llm import ClienteLLM, LLMError
+from agente.llm import ClienteLLM, LLMError, tipo_modelo
 from agente.planificador import Planificador, PlanInvalidoError, ValidadorPlan, cantidad_pedida
 from agente.verificador import Verificador
 
@@ -101,10 +101,14 @@ class AgenteMusiq:
             try:
                 return self.llm.estructurado(etapa, sistema, prompt, esquema)
             finally:
+                modelo = getattr(self.llm, "ultimo_modelo", None)
+                tipo = tipo_modelo(etapa)
                 auditoria.registrar(
                     "llm",
+                    f"{etapa.capitalize()} con el modelo {tipo} ({modelo})" if modelo else "",
                     etapa=etapa,
-                    modelo=getattr(self.llm, "ultimo_modelo", None),
+                    tipo=tipo,
+                    modelo=modelo,
                     fallos=list(getattr(self.llm, "fallos_ultima", [])),
                 )
 

@@ -14,6 +14,10 @@ def crear_agente(servicio, config: ConfigAgente | None = None) -> AgenteMusiq:
     if not config.gemini_api_key:
         raise AgenteNoConfiguradoError("Falta GEMINI_API_KEY en el archivo .env")
     llm = ClienteGemini(
-        config.gemini_api_key, config.modelos, config.timeout_s, config.reintentos_por_modelo
+        config.gemini_api_key,
+        config.modelos,
+        config.timeout_s,
+        config.reintentos_por_modelo,
+        modelos_rapidos=config.modelos_rapidos,
     )
     return AgenteMusiq(llm, servicio, config)

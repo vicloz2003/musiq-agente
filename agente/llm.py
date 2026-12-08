@@ -2,6 +2,8 @@
 
 - ClienteGemini: Gemini con salida estructurada (Pydantic), reintentos y modelos de respaldo.
   La capa gratis responde a veces 429/503 o tarda: si un modelo falla se pasa al siguiente.
+  Como en el Plan-and-Execute de la clase, planificar y replanificar usan el modelo grande;
+  enrutar y verificar, el rápido.
 - ClienteGuion: doble de prueba que devuelve respuestas fijas, en orden. Las pruebas corren sin
   clave, sin red y sin gastar cuota.
 """
@@ -15,6 +17,14 @@ T = TypeVar("T", bound=BaseModel)
 
 # Errores que vale la pena reintentar: cuota, saturación o caída momentánea.
 REINTENTABLES = {408, 429, 500, 502, 503, 504}
+
+# Etapas baratas y frecuentes: clasificar el pedido y juzgar el resultado de cada búsqueda.
+ETAPAS_RAPIDAS = frozenset({"enrutar", "verificar"})
+
+
+def tipo_modelo(etapa: str) -> str:
+    """«rápido» para enrutar y verificar; «grande» para planificar y replanificar."""
+    return "rápido" if etapa in ETAPAS_RAPIDAS else "grande"
 
 
 class LLMError(Exception):
@@ -37,6 +47,7 @@ class ClienteGemini:
         reintentos_por_modelo: int = 2,
         pausa_s: float = 2.0,
         razonamiento: str | None = "low",
+        modelos_rapidos: list[str] | None = None,
     ):
         from google import genai
         from google.genai import types
@@ -45,7 +56,8 @@ class ClienteGemini:
         self._cliente = genai.Client(
             api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_s * 1000))
         )
-        self.modelos = modelos
+        self.modelos = modelos  # modelo grande y sus respaldos
+        self.modelos_rapidos = modelos_rapidos or modelos
         self.reintentos = reintentos_por_modelo
         self.pausa_s = pausa_s
         # Razonamiento bajo: con el de por defecto una respuesta tardaba ~30 s en vez de ~3 s.
@@ -67,9 +79,13 @@ class ClienteGemini:
             **extra,
         )
 
+    def modelos_para(self, etapa: str) -> list[str]:
+        return self.modelos_rapidos if tipo_modelo(etapa) == "rápido" else self.modelos
+
     def estructurado(self, etapa: str, sistema: str, prompt: str, esquema: type[T]) -> T:
         self.fallos_ultima = []
-        for modelo in self.modelos:
+        self.ultimo_modelo = None
+        for modelo in self.modelos_para(etapa):
             con_razonamiento = True
             intento = 0
             while intento < self.reintentos:

@@ -18,7 +18,12 @@ CASOS = RAIZ / "agente" / "datos" / "casos_enrutador.json"
 
 def main():
     config = ConfigAgente.desde_entorno()
-    llm = ClienteGemini(config.gemini_api_key, config.modelos, config.timeout_s)
+    llm = ClienteGemini(
+        config.gemini_api_key,
+        config.modelos,
+        config.timeout_s,
+        modelos_rapidos=config.modelos_rapidos,
+    )
     enrutador = Enrutador(
         lambda etapa, s, p, e: llm.estructurado(etapa, s, p, e), config.umbral_enrutador
     )
