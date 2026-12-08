@@ -27,8 +27,8 @@
   <text x="48" y="62" font-size="22" font-weight="700" fill="#159a6b">07 + 05</text>
   <text x="140" y="62" font-size="22" font-weight="700" fill="#374151">Router y especialistas + Plan-and-Execute</text>
   <text x="598" y="62" font-size="22" fill="#9ca3af">· Cómo funciona</text>
-  <text x="48" y="112" font-size="33" font-weight="800" fill="#111827">Una llamada barata decide la ruta; el especialista planifica,</text>
-  <text x="48" y="152" font-size="33" font-weight="800" fill="#111827">busca con el modelo de Musiq y verifica antes de responder</text>
+  <text x="48" y="112" font-size="33" font-weight="800" fill="#111827">El modelo rápido decide la ruta; el grande planifica,</text>
+  <text x="48" y="152" font-size="33" font-weight="800" fill="#111827">el código busca con Musiq y el rápido verifica cada paso</text>
 
   <!-- Leyenda -->
   <g font-size="15" fill="#374151">
@@ -61,7 +61,7 @@
 
   <rect x="382" y="420" width="146" height="90" rx="8" class="llm"/>
   <text x="455" y="450" text-anchor="middle" class="nom">Enrutador</text>
-  <text x="455" y="470" text-anchor="middle" class="det">Gemini · rápido</text>
+  <text x="455" y="470" text-anchor="middle" class="det">modelo rápido</text>
   <text x="455" y="492" text-anchor="middle" class="acc">ruta + confianza</text>
 
   <path d="M202,465 H226" class="linea" marker-end="url(#gris)"/>
@@ -74,7 +74,7 @@
   <rect x="604" y="300" width="118" height="78" rx="8" class="llm"/>
   <text x="663" y="326" text-anchor="middle" class="nom">Planificar</text>
   <text x="663" y="345" text-anchor="middle" class="det">1–3 secciones</text>
-  <text x="663" y="363" text-anchor="middle" class="acc">consultas</text>
+  <text x="663" y="363" text-anchor="middle" class="acc">modelo grande</text>
 
   <rect x="742" y="300" width="118" height="78" rx="8" class="cod"/>
   <text x="801" y="326" text-anchor="middle" class="nom">Validar plan</text>
@@ -83,13 +83,13 @@
 
   <rect x="880" y="300" width="118" height="78" rx="8" class="cod"/>
   <text x="939" y="326" text-anchor="middle" class="nom">Ejecutar</text>
-  <text x="939" y="345" text-anchor="middle" class="det">sección por</text>
-  <text x="939" y="361" text-anchor="middle" class="det">sección</text>
+  <text x="939" y="345" text-anchor="middle" class="det">paso a paso</text>
+  <text x="939" y="363" text-anchor="middle" class="acc-h">código + Musiq</text>
 
   <rect x="1018" y="300" width="118" height="78" rx="8" class="llm"/>
   <text x="1077" y="326" text-anchor="middle" class="nom">Verificar</text>
-  <text x="1077" y="345" text-anchor="middle" class="det">¿encaja en</text>
-  <text x="1077" y="361" text-anchor="middle" class="det">la sección?</text>
+  <text x="1077" y="345" text-anchor="middle" class="det">¿encaja?</text>
+  <text x="1077" y="363" text-anchor="middle" class="acc">modelo rápido</text>
 
   <rect x="880" y="418" width="118" height="78" rx="8" class="cod"/>
   <text x="939" y="440" text-anchor="middle" class="nom">Modelo de</text>
@@ -100,7 +100,7 @@
   <rect x="1018" y="418" width="118" height="78" rx="8" class="llm"/>
   <text x="1077" y="444" text-anchor="middle" class="nom">Replanificar</text>
   <text x="1077" y="463" text-anchor="middle" class="det">secciones cortas</text>
-  <text x="1077" y="481" text-anchor="middle" class="acc">máx. 1 ronda</text>
+  <text x="1077" y="481" text-anchor="middle" class="acc">modelo grande</text>
 
   <path d="M722,339 H740" class="linea" marker-end="url(#gris)"/>
   <path d="M860,339 H878" class="linea" marker-end="url(#gris)"/>
