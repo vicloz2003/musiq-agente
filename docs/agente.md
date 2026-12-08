@@ -26,14 +26,14 @@ La misma información en texto (Mermaid):
 flowchart TD
     M[Mensaje del usuario] --> V{Validación en código<br/>vacío o > 300 caracteres}
     V -- inválido --> E422[422 con mensaje claro]
-    V -- válido --> R[Router · LLM<br/>ruta + confianza]
+    V -- válido --> R[Router · modelo rápido<br/>ruta + confianza]
     R -- "confianza < 0.6 o falta el tema" --> A[Aclarar: pide el tema]
     R -- fuera_de_alcance --> F[Explica qué no puede hacer]
-    R -- playlist --> P[Planificar · LLM<br/>1 a 3 secciones con consultas]
+    R -- playlist --> P[Planificar · modelo grande<br/>1 a 3 secciones con consultas]
     P --> PV[ValidadorPlan · código<br/>secciones, total, consultas]
     PV --> X[Ejecutar · código<br/>identificar_por_letra = modelo de Musiq<br/>+ filtro de palabras en común]
-    X --> VE[Verificar · LLM<br/>¿cada canción encaja en su sección?]
-    VE -- sección corta y quedan rondas --> RP[Replanificar · LLM<br/>consultas nuevas solo para esa sección]
+    X --> VE[Verificar · modelo rápido<br/>¿cada canción encaja en su sección?]
+    VE -- sección corta y quedan rondas --> RP[Replanificar · modelo grande<br/>consultas nuevas solo para esa sección]
     RP --> X
     VE -- completa o sin rondas --> OUT[Playlist + aviso honesto si faltan canciones]
     X -. modelo caído .-> ERR[Mensaje: servicio no disponible, sin inventar]
@@ -73,9 +73,13 @@ flowchart TD
   - Ejemplo: turno `9115c08c` de `salidas/auditoria.jsonl`. «El olvido» quedó corta y se
     completó en la segunda ronda.
   - Ejemplo: turno `036df56e`. Faltaron 2 canciones y el agente lo dijo.
+- **Modelo grande y modelo rápido:** como en el esquema de la clase, el **modelo grande**
+  (`gemini-3.5-flash`) solo planifica y replanifica; el **modelo rápido** (`gemini-3.5-flash-lite`)
+  enruta y verifica el resultado de cada búsqueda (`agente/llm.py`, `ETAPAS_RAPIDAS`). Así se
+  ahorran llamadas al modelo grande. La auditoría guarda qué modelo usó cada etapa (turno
+  `8af81fc5`).
 - **Por qué la ejecución es código y no LLM:** llamar a la herramienta y filtrar es mecánico.
-  Hacerlo en código ahorra llamadas al LLM, algo importante con la capa gratis de Gemini, y lo
-  vuelve reproducible.
+  Hacerlo en código es aún más barato que un modelo rápido, y lo vuelve reproducible.
 
 ### Tool use (base de los dos)
 
@@ -112,7 +116,7 @@ Fallas:
   mensaje claro.
 
 **Registro:** cada pedido tiene un id de turno, y cada evento es una línea de
-`salidas/auditoria.jsonl`. Los eventos son: `pedido`, `llm` (etapa, modelo, fallos), `ruta`,
+`salidas/auditoria.jsonl`. Los eventos son: `pedido`, `llm` (etapa, grande o rápido, modelo, fallos), `ruta`,
 `plan`, `herramienta` (consulta, 5 candidatas, probabilidades, palabras, cuáles pasan), `verificacion`,
 `replan`, `tope`, `error` y `respuesta` (canciones, llamadas, tokens, segundos). La página
 muestra el mismo recorrido en «Cómo lo decidió».
@@ -139,7 +143,7 @@ Resultado de la última corrida (`salidas/demo_casos.md`, con el detalle de cada
 
 ### Pruebas sin red: `pytest agente/pruebas`
 
-Son 28 pruebas con un LLM de guion fijo y un servicio falso, más la herramienta con el modelo
+Son 30 pruebas con un LLM de guion fijo y un servicio falso, más la herramienta con el modelo
 real. Cubren:
 - Los 5 casos del enunciado (`test_caso_1` … `test_caso_5`).
 - La replanificación.
@@ -148,6 +152,7 @@ real. Cubren:
 - Los topes de llamadas al LLM y de consultas al modelo.
 - No rellenar la playlist si faltan canciones.
 - La validación de entrada y del plan.
+- Que planificar use el modelo grande, y enrutar y verificar el rápido.
 - La auditoría.
 - El endpoint (200, 422 y 503).
 
